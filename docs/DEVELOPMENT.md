@@ -2,13 +2,13 @@
 
 ## Setup
 
-Node 22.12 or later (`.node-version` pins 22.23.5).
+Node 26 (`.node-version` pins 26.15.0; Astro needs 22.23.4 or later) and npm 11 (`packageManager` pins 11.21.3).
 
 ```bash
 npm ci
 ```
 
-`.npmrc` sets `legacy-peer-deps=true`. Some optional peers of `agents` and `@cloudflare/think` conflict under npm's default resolver, so the peers the Worker does import are listed as direct dependencies (`@cloudflare/computer`, `just-bash`). If a build fails with `Could not resolve "<package>"`, add that package as a dependency.
+`.npmrc` sets `legacy-peer-deps=true`. Some optional peers of `agents` and `@cloudflare/think` conflict under npm's default resolver, so the peers the Worker does import are listed as direct dependencies (`@cloudflare/computer`, `just-bash`). If a build fails with `Could not resolve "<package>"`, add that package as a dependency. `hono-agents` 3.0.12 still declares a Hono 4 peer; it runs on Hono 5, which this repo uses.
 
 ## Commands
 

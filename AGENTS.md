@@ -2,6 +2,24 @@
 
 Groundwork is a Cloudflare Worker (Hono + Agents SDK + Think) with a static Astro front end. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing behaviour and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) before changing anything.
 
+## Stack
+
+- Node 26.15.0 (`.node-version`), npm 11.21.3 (`packageManager` in `package.json`).
+- Worker (`src/`): Hono 5, agents 0.36 with `@cloudflare/think` 0.25 and `hono-agents`, Workers AI through AI Gateway, OpenHaven through its API and MCP (`@modelcontextprotocol/client` 2.4.0, the version `agents` pins).
+- Front end (`web/`): static Astro 7.5 with React 19, built into `dist/` and served as Worker assets.
+- TypeScript 7 (`tsc`), vitest 5, wrangler 4.173. `.npmrc` sets `legacy-peer-deps=true` (see docs/DEVELOPMENT.md).
+
+## Commands
+
+- `npm ci`
+- `npm run check`: `wrangler types`, `tsc --noEmit`, `vitest run`.
+- `npm run build`: Astro build into `dist/`.
+- CI (`.github/workflows/check.yml`) runs `npm run check`, `npm run build` and `npm audit --omit=dev` on every pull request.
+
+## Deploy
+
+Workers Builds deploys production when `main` changes and uploads a Preview for every other branch. Don't run `wrangler deploy` yourself. Non-secret settings go in `vars` in `wrangler.jsonc`; `TURNSTILE_SECRET` and `COOKIE_SECRET` are Worker secrets, never in `vars` (see docs/OPERATIONS.md).
+
 ## Before you push
 
 - Run `npm run check` (types and tests).
